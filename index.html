@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo App — Simple Task Manager</title>
+  <meta name="description" content="A simple, beautiful full-stack todo application built with Flask and vanilla JavaScript." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Animated Background Blobs -->
+  <div class="bg-blobs" aria-hidden="true">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+  </div>
+
+  <!-- Main App Container -->
+  <main class="app" id="app">
+    <header class="app-header">
+      <div class="header-icon">✅</div>
+      <h1 class="app-title">Todo App</h1>
+      <p class="app-subtitle">Organize your day, one task at a time</p>
+    </header>
+
+    <!-- Connection Status -->
+    <div class="status-badge" id="statusBadge">
+      <span class="status-dot"></span>
+      <span class="status-text">Checking backend...</span>
+    </div>
+
+    <!-- Add Task Form -->
+    <form class="add-task-form" id="addTaskForm">
+      <div class="input-wrapper">
+        <input type="text" id="taskInput" class="task-input" placeholder="What needs to be done?" maxlength="200" autocomplete="off" />
+        <span class="char-count" id="charCount">0/200</span>
+      </div>
+      <button type="submit" class="btn btn-add" id="addBtn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        <span>Add</span>
+      </button>
+    </form>
+
+    <!-- Filter Tabs -->
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all" id="filterAll">All <span class="filter-count" id="countAll">0</span></button>
+      <button class="filter-btn" data-filter="active" id="filterActive">Active <span class="filter-count" id="countActive">0</span></button>
+      <button class="filter-btn" data-filter="completed" id="filterCompleted">Done <span class="filter-count" id="countDone">0</span></button>
+    </div>
+
+    <!-- Tasks List -->
+    <ul class="task-list" id="taskList"></ul>
+
+    <!-- Empty State -->
+    <div class="empty-state" id="emptyState">
+      <div class="empty-icon">📝</div>
+      <p class="empty-text">No tasks yet — add one above!</p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer" id="appFooter">
+      <span id="footerStats">0 tasks</span>
+      <button class="btn btn-clear" id="clearCompletedBtn">Clear completed</button>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
